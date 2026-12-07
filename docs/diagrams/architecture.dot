@@ -1,0 +1,25 @@
+digraph G {
+  rankdir=TB; splines=spline; nodesep=0.35; ranksep=0.55; dpi=200;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#eef1fd", color="#3451d1"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555"];
+  subgraph cluster_c { label="Клиенттік бөлік (браузер)"; fontname="DejaVu Sans"; fontsize=12; style="rounded,dashed"; color="#888888";
+    ui [label="static/index.html\nHTML, CSS, JavaScript\nСтудент / Оқытушы / Әкімші панельдері"];
+    gen [label="12 практика құжатының\nгенераторы (JSZip, DOCX)"];
+  }
+  subgraph cluster_s { label="Серверлік бөлік (Python, FastAPI)"; fontname="DejaVu Sans"; fontsize=12; style="rounded,dashed"; color="#888888";
+    mw [label="Қауіпсіздік қабаты\nJWT, рөлдер (RBAC),\nHTTP тақырыптары"];
+    rt [label="Маршрутизаторлар (routers)\nauth, portfolio, teacher, admin,\npractice, validator, report"];
+    sv [label="Бизнес-логика (services)\nportfolio, validation, practice_docs,\npractice_tasks, admin, access"];
+    ex [label="Мәтін алу (extractor)\nPDF, DOCX, TXT, OCR"];
+    ai [label="AI бағалаушы\nGemini / TF-IDF резерві"];
+    dv [label="Gemini Document Validator\nдәлел тексеру, резервтік режим"];
+  }
+  db [shape=cylinder, label="SQLite\n14 кесте", fillcolor="#e6f5ec", color="#1f7a45"];
+  fs [shape=folder, label="Файлдар қоймасы\nuploads/, practice_docs/", fillcolor="#fff3e0", color="#a85600"];
+  gm [shape=box3d, label="Google Gemini API\n(сыртқы қызмет)", fillcolor="#fdecec", color="#c0262d"];
+  lo [shape=box3d, label="LibreOffice\n(DOCX → PDF)", fillcolor="#fdecec", color="#c0262d"];
+  cfg [shape=note, label=".env, document_requirements.json", fillcolor="#f8f9fc", color="#888888"];
+  ui -> mw [label=" HTTP/JSON (REST)"]; gen -> mw [label=" DOCX жүктеу"];
+  mw -> rt -> sv; sv -> ex; sv -> ai; sv -> dv; sv -> db; sv -> fs; sv -> lo;
+  ai -> gm; dv -> gm; cfg -> dv [style=dashed];
+}

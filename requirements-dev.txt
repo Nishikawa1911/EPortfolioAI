@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest>=7.0
+httpx>=0.24
+# 6-этап: 12 құжат және интерфейс тесттері (міндетті емес; жоқ болса, бұл тесттер өткізіледі)
+#   pip install playwright python-docx && python -m playwright install chromium
+# PDF тесттері үшін LibreOffice (soffice) керек

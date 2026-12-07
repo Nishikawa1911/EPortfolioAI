@@ -1,0 +1,43 @@
+# Құпиялар және жергілікті деректер - GitHub-қа ЖІБЕРІЛМЕЙДІ
+.env
+.env.*
+!.env.example
+secret.key
+data/
+*.db
+*.db-journal
+*.sqlite3
+uploads/*
+!uploads/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+env/
+.pytest_cache/
+
+# Visual Studio / IDE
+.vs/
+*.suo
+*.user
+.vscode/settings.json
+
+# Логтар, тест есептері, уақытша файлдар
+*.log
+logs/
+report*.json
+test-report*.json
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+*.tmp
+*.bak
+*~
+~$*
+.DS_Store
+Thumbs.db
+node_modules/
+.idea/

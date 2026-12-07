@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{5b7d3f1e-8a42-4c6b-9d10-2f6a1c9e7b34}</ProjectGuid>
+    <ProjectHome>.</ProjectHome>
+    <StartupFile>start.py</StartupFile>
+    <SearchPath>
+    </SearchPath>
+    <WorkingDirectory>.</WorkingDirectory>
+    <OutputPath>.</OutputPath>
+    <Name>EPortfolioAI</Name>
+    <RootNamespace>EPortfolioAI</RootNamespace>
+    <LaunchProvider>Standard Python launcher</LaunchProvider>
+    <EnableNativeCodeDebugging>False</EnableNativeCodeDebugging>
+    <InterpreterId>MSBuild|env|$(MSBuildProjectFullPath)</InterpreterId>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="start.py" />
+    <Compile Include="main.py" />
+    <Compile Include="app\__init__.py" />
+    <Compile Include="app\main.py" />
+    <Compile Include="app\config.py" />
+    <Compile Include="app\logging_setup.py" />
+    <Compile Include="app\errors.py" />
+    <Compile Include="app\constants.py" />
+    <Compile Include="app\database.py" />
+    <Compile Include="app\security.py" />
+    <Compile Include="app\state.py" />
+    <Compile Include="app\schemas.py" />
+    <Compile Include="app\deps.py" />
+    <Compile Include="app\create_admin.py" />
+    <Compile Include="app\routers\__init__.py" />
+    <Compile Include="app\routers\auth.py" />
+    <Compile Include="app\routers\portfolio.py" />
+    <Compile Include="app\routers\teacher.py" />
+    <Compile Include="app\routers\admin.py" />
+    <Compile Include="app\routers\report.py" />
+    <Compile Include="app\routers\practice.py" />
+    <Compile Include="app\routers\validator.py" />
+    <Compile Include="app\services\__init__.py" />
+    <Compile Include="app\services\ai_evaluator.py" />
+    <Compile Include="app\services\extractor.py" />
+    <Compile Include="app\services\access.py" />
+    <Compile Include="app\services\document_validator.py" />
+    <Compile Include="app\services\validation_service.py" />
+    <Compile Include="app\services\auth_service.py" />
+    <Compile Include="app\services\portfolio_service.py" />
+    <Compile Include="app\services\admin_service.py" />
+    <Compile Include="app\services\practice_service.py" />
+    <Compile Include="app\services\teacher_service.py" />
+    <Compile Include="app\services\practice_docs.py" />
+    <Compile Include="app\services\practice_tasks.py" />
+    <Compile Include="tests\__init__.py" />
+    <Compile Include="tests\conftest.py" />
+    <Compile Include="tests\test_config_security.py" />
+    <Compile Include="tests\test_database.py" />
+    <Compile Include="tests\test_ai_evaluator.py" />
+    <Compile Include="tests\test_extractor.py" />
+    <Compile Include="tests\test_services.py" />
+    <Compile Include="tests\test_api.py" />
+    <Compile Include="tests\test_validator.py" />
+    <Compile Include="tests\test_dashboards.py" />
+    <Compile Include="tests\test_stage5.py" />
+    <Compile Include="tests\test_stage5_api.py" />
+    <Compile Include="tests\test_stage6.py" />
+    <Compile Include="tests\test_stage6_api.py" />
+    <Compile Include="tests\test_stage6_ui.py" />
+    <Compile Include="tests\test_stage7_ui.py" />
+    <Compile Include="tests\test_stage8_security.py" />
+    <Compile Include="tests\test_stage8_functional.py" />
+    <Compile Include="tests\test_stage8_ai.py" />
+    <Compile Include="tests\http_harness.py" />
+    <Compile Include="tests\stage8_helpers.py" />
+    <Compile Include="tests\test_practice_docs_12.py" />
+    <Compile Include="tests\practice_fixtures.py" />
+    <Compile Include="tests\test_stage9_release.py" />
+    <Compile Include="tests\test_stage9_final.py" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="requirements.txt" />
+    <Content Include="requirements-dev.txt" />
+    <Content Include="requirements-ocr.txt" />
+    <Content Include=".env.example" />
+    <Content Include="config\document_requirements.json" />
+    <Content Include=".gitignore" />
+    <Content Include="pytest.ini" />
+    <Content Include="docs\DECISIONS.md" />
+    <Content Include="README.md" />
+    <Content Include="docs\CHANGELOG.md" />
+    <Content Include="static\index.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="app\" />
+    <Folder Include="app\routers\" />
+    <Folder Include="app\services\" />
+    <Folder Include="tests\" />
+    <Folder Include="static\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Interpreter Include="env\">
+      <Id>env</Id>
+      <Version>3.9</Version>
+      <Description>env (Python 3.9 (64-bit))</Description>
+      <InterpreterPath>Scripts\python.exe</InterpreterPath>
+      <WindowsInterpreterPath>Scripts\pythonw.exe</WindowsInterpreterPath>
+      <PathEnvironmentVariable>PYTHONPATH</PathEnvironmentVariable>
+      <Architecture>X64</Architecture>
+    </Interpreter>
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
+</Project>
