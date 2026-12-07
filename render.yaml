@@ -1,0 +1,27 @@
+# Render.com Blueprint: репозиторийді Render-ге қосқанда сайт осы баптаулармен іске қосылады.
+# Құпия мәндер (GEMINI_API_KEY, әкімші құпиясөзі) мұнда ЖАЗЫЛМАЙДЫ - оларды Render өзі сұрайды.
+services:
+  - type: web
+    name: eportfolioai
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash deploy/render_start.sh
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.1
+      - key: EPORTFOLIO_ENV
+        value: production
+      - key: EPORTFOLIO_SECRET
+        generateValue: true          # Render ұзын кездейсоқ кілт жасайды
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_API_KEY
+        sync: false                  # Render бірінші іске қосуда сұрайды
+      - key: EPORTFOLIO_ADMIN_EMAIL
+        sync: false                  # бірінші әкімшінің поштасы
+      - key: EPORTFOLIO_ADMIN_PASSWORD
+        sync: false                  # бірінші әкімшінің құпиясөзі (кемінде 8 таңба)
